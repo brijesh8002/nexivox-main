@@ -1,0 +1,10 @@
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+if(innerWidth<992)$$('[data-aos="fade-left"],[data-aos="fade-right"]').forEach(e=>e.dataset.aos='fade-up');
+AOS.init({duration:800,once:true,offset:40});
+$$('.heart').forEach(h=>h.onclick=e=>{e.preventDefault();h.classList.toggle('on');h.firstElementChild.className='bi '+(h.classList.contains('on')?'bi-heart-fill':'bi-heart')});
+$$('.thumbs button').forEach(b=>b.onclick=()=>{$$('.thumbs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('#mi').src=b.dataset.src});
+const z=$('.zoom');if(z)z.onmousemove=e=>{const r=z.getBoundingClientRect();$('#mi').style.transformOrigin=((e.clientX-r.left)/r.width*100)+'% '+((e.clientY-r.top)/r.height*100)+'%'};
+$$('.size,.sw').forEach(g=>$$('span',g).forEach(s=>s.onclick=()=>{$$('span',g).forEach(x=>x.classList.remove('on'));s.classList.add('on')}));
+$$('.qty').forEach(q=>{const i=$('input',q);$$('button',q).forEach((b,n)=>b.onclick=()=>i.value=Math.max(1,+i.value+(n?1:-1)))});
+$$('[data-step]').forEach(b=>b.onclick=e=>{e.preventDefault();$$('.step').forEach(s=>s.classList.remove('on'));$('#'+b.dataset.step).classList.add('on');if(b.dataset.mail)$('#shown').textContent=$('#mail').value||'your Gmail'});
+$$('.otp input').forEach((i,n,a)=>{i.oninput=()=>{if(i.value&&a[n+1])a[n+1].focus()};i.onkeydown=e=>{if(e.key==='Backspace'&&!i.value&&a[n-1])a[n-1].focus()}});
